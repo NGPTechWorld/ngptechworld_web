@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#1A0F26;-webkit-font-smoothing:antialiased}
+  ::selection{background:#6B4E8E;color:#fff}
+  ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#1A0F26}::-webkit-scrollbar-thumb{background:#3a2a55;border-radius:8px}
+  a{text-decoration:none;color:inherit}
+  input,textarea,button{font-family:inherit}
+  @keyframes ngpFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes ngpRot{to{transform:rotate(360deg)}}
+  @keyframes fadeUp{from{transform:translateY(12px)}to{transform:translateY(0)}}
+  .view{animation:fadeUp .4s ease}
+  .card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(150,120,190,.6)!important;box-shadow:0 24px 50px -24px rgba(107,78,142,.55)}
+  .nlink{transition:color .25s;cursor:pointer}.nlink:hover{color:#fff!important}
+  .btn{transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-p:hover{box-shadow:0 14px 30px -10px rgba(107,78,142,.7);background:#8160A8!important}
+  .pill{transition:background .25s,border-color .25s,transform .2s;cursor:pointer}
+  .pill:hover{background:rgba(107,78,142,.3)!important;border-color:#9678BE!important}
+  .pill-on{background:#6B4E8E!important;border-color:#6B4E8E!important;color:#fff!important}
+  .glink{transition:transform .25s,background .25s}.glink:hover{transform:scale(1.04)}
+  .svc-ic svg{width:24px;height:24px}
+  @media(max-width:860px){
+    [data-grid2],[data-grid3],[data-grid4],[data-hero],[data-detail]{grid-template-columns:1fr!important}
+    [data-grid3]{grid-template-columns:1fr 1fr!important}
+    [data-navlinks]{display:none!important}
+  }
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" dir="rtl" style="background:linear-gradient(172deg,#1A0F26,#2A1A3C 65%,#301D3D);min-height:100vh;font-family:'Cairo',sans-serif;color:#F3EEF8;overflow-x:hidden;position:relative">
+  <div style="position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(820px 480px at 84% -6%,rgba(107,78,142,.28),transparent 60%),radial-gradient(680px 460px at 6% 22%,rgba(107,78,142,.14),transparent 55%)"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav style="position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(26,15,38,.78);border-bottom:1px solid rgba(255,255,255,.07)">
+    <div style="max-width:1200px;margin:0 auto;padding:14px 26px;display:flex;align-items:center;gap:20px">
+      <div class="nlink" onClick="{{ goHome }}" style="display:flex;align-items:center"><img src="assets/ngp-logo-white.png" alt="NGP TechWorld" style="height:34px;width:auto;display:block"/></div>
+      <div data-navlinks style="display:flex;gap:24px;margin-right:auto;margin-left:auto;align-items:center;font-size:15px">
+        <span class="nlink" onClick="{{ goHome }}" style="color:#C9BCD9">{{ t.navHome }}</span>
+        <span class="nlink" onClick="{{ goServices }}" style="color:#C9BCD9">{{ t.navServices }}</span>
+        <span class="nlink" onClick="{{ goPortfolio }}" style="color:#C9BCD9">{{ t.navPortfolio }}</span>
+        <span class="nlink" onClick="{{ goAbout }}" style="color:#C9BCD9">{{ t.navAbout }}</span>
+        <span class="nlink" onClick="{{ goContact }}" style="color:#C9BCD9">{{ t.navContact }}</span>
+      </div>
+      <button class="btn" onClick="{{ toggleLang }}" style="font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;padding:8px 13px;border-radius:30px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F3EEF8;min-width:42px">{{ t.langBtn }}</button>
+      <span class="btn btn-p" onClick="{{ goContact }}" style="font-size:14px;font-weight:600;padding:10px 20px;border-radius:30px;color:#fff;background:#6B4E8E">{{ t.navCta }}</span>
+    </div>
+  </nav>
+
+  <div style="position:relative;z-index:1">
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ vHome }}" hint-placeholder-val="{{ true }}">
+  <div class="view">
+    <section style="max-width:1200px;margin:0 auto;padding:84px 26px 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center" data-hero>
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid rgba(150,120,190,.4);border-radius:30px;font-size:13px;color:#C9BCD9;margin-bottom:24px"><span style="width:7px;height:7px;border-radius:50%;background:#9678BE;box-shadow:0 0 10px #9678BE"></span>{{ t.heroBadge }}</div>
+        <h1 style="font-size:56px;font-weight:800;line-height:1.12;margin-bottom:20px">{{ t.heroT1 }} <span style="color:#9678BE">{{ t.heroAccent }}</span></h1>
+        <p style="font-size:18px;line-height:1.8;color:#B5A6C7;max-width:500px;margin-bottom:32px">{{ t.heroSub }}</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <span class="btn btn-p" onClick="{{ goContact }}" style="font-size:15px;font-weight:600;padding:15px 28px;border-radius:12px;color:#fff;background:#6B4E8E">{{ t.heroCta1 }}</span>
+          <span class="btn" onClick="{{ goPortfolio }}" style="font-size:15px;font-weight:500;padding:15px 28px;border-radius:12px;color:#F3EEF8;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03)">{{ t.heroCta2 }}</span>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;min-height:320px">
+        <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(107,78,142,.4),transparent 68%)"></div>
+        <div style="position:absolute;width:330px;height:330px;border:1px dashed rgba(150,120,190,.25);border-radius:50%;animation:ngpRot 44s linear infinite"></div>
+        <img src="assets/ngp-mark-white.png" alt="NGP" style="position:relative;width:170px;height:auto;animation:ngpFloat 6s ease-in-out infinite;filter:drop-shadow(0 0 28px rgba(150,120,190,.5))"/>
+      </div>
+    </section>
+
+    <section style="max-width:1000px;margin:0 auto;padding:30px 26px 70px;text-align:center"><p style="font-size:22px;line-height:1.9;color:#D8CEE6;font-weight:500">{{ t.intro }}</p></section>
+
+    <section style="max-width:1200px;margin:0 auto;padding:0 26px 80px">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px" data-grid4>
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="padding:28px 22px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.025);text-align:center"><div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:42px;color:#9678BE">{{ s.n }}</div><div style="color:#B5A6C7;font-size:14.5px;margin-top:4px">{{ s.l }}</div></div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="max-width:1200px;margin:0 auto;padding:0 26px 80px">
+      <div style="text-align:center;margin-bottom:44px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9678BE;margin-bottom:10px">// {{ t.servicesKick }}</div><h2 style="font-size:38px;font-weight:700">{{ t.servicesTitle }}</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px" data-grid3>
+        <sc-for list="{{ servicesTop }}" as="sv" hint-placeholder-count="3">
+          <div class="card" style="padding:30px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025)">
+            <div class="svc-ic" style="width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,rgba(107,78,142,.4),rgba(150,120,190,.2));display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:#C5B2E0" dangerouslySetInnerHTML="{{ sv.icon }}"></div>
+            <h3 style="font-size:19px;font-weight:600;margin-bottom:8px">{{ sv.title }}</h3>
+            <p style="color:#B5A6C7;font-size:14.5px;line-height:1.65">{{ sv.description }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="text-align:center;margin-top:30px"><span class="nlink" onClick="{{ goServices }}" style="color:#9678BE;font-weight:600;font-size:15px">{{ t.servicesAll }}</span></div>
+    </section>
+
+    <section style="max-width:1200px;margin:0 auto;padding:0 26px 90px">
+      <div style="text-align:center;margin-bottom:44px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9678BE;margin-bottom:10px">// {{ t.featuredKick }}</div><h2 style="font-size:38px;font-weight:700">{{ t.featuredTitle }}</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px" data-grid3>
+        <sc-for list="{{ featured }}" as="p" hint-placeholder-count="3">
+          <div class="card" onClick="{{ p.open }}" style="border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025);cursor:pointer">
+            <div style="height:170px;background:{{ p.cover }};position:relative;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(0,0,0,.1) 12px 24px)"></div><img src="assets/ngp-mark-white.png" style="height:54px;width:auto;opacity:.4;position:relative"/></div>
+            <div style="padding:20px"><div style="font-size:12.5px;color:#9678BE;margin-bottom:6px">{{ p.catLabel }}</div><h3 style="font-size:18px;font-weight:600">{{ p.name }}</h3></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="max-width:1200px;margin:0 auto;padding:0 26px 90px">
+      <div style="border:1px solid rgba(150,120,190,.3);border-radius:24px;background:linear-gradient(135deg,rgba(107,78,142,.25),rgba(48,29,61,.4));padding:56px;text-align:center">
+        <h2 style="font-size:34px;font-weight:700;margin-bottom:14px">{{ t.ctaTitle }}</h2>
+        <p style="color:#C9BCD9;font-size:17px;margin-bottom:28px">{{ t.ctaSub }}</p>
+        <span class="btn btn-p" onClick="{{ goContact }}" style="font-size:15px;font-weight:600;padding:15px 32px;border-radius:12px;color:#fff;background:#6B4E8E">{{ t.ctaBtn }}</span>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ============ SERVICES ============ -->
+  <sc-if value="{{ vServices }}" hint-placeholder-val="{{ true }}">
+  <div class="view" style="max-width:1200px;margin:0 auto;padding:70px 26px 90px">
+    <div style="text-align:center;margin-bottom:50px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9678BE;margin-bottom:10px">// {{ t.servicesKick }}</div><h1 style="font-size:44px;font-weight:800;margin-bottom:14px">{{ t.servicesTitle }}</h1><p style="color:#B5A6C7;font-size:17px;max-width:560px;margin:0 auto">{{ t.servicesSub }}</p></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px" data-grid3>
+      <sc-for list="{{ services }}" as="sv" hint-placeholder-count="7">
+        <div class="card" style="padding:32px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025)">
+          <div class="svc-ic" style="width:54px;height:54px;border-radius:14px;background:linear-gradient(135deg,rgba(107,78,142,.4),rgba(150,120,190,.2));display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:#C5B2E0" dangerouslySetInnerHTML="{{ sv.icon }}"></div>
+          <h3 style="font-size:20px;font-weight:600;margin-bottom:9px">{{ sv.title }}</h3>
+          <p style="color:#B5A6C7;font-size:14.5px;line-height:1.65;margin-bottom:18px">{{ sv.description }}</p>
+          <div style="display:flex;flex-direction:column;gap:9px;border-top:1px solid rgba(255,255,255,.07);padding-top:16px">
+            <sc-for list="{{ sv.features }}" as="f" hint-placeholder-count="3"><div style="display:flex;gap:9px;align-items:center;font-size:13.5px;color:#C9BCD9"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9678BE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{{ f }}</div></sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <sc-if value="{{ vPortfolio }}" hint-placeholder-val="{{ true }}">
+  <div class="view" style="max-width:1200px;margin:0 auto;padding:70px 26px 90px">
+    <div style="text-align:center;margin-bottom:36px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9678BE;margin-bottom:10px">// {{ t.featuredKick }}</div><h1 style="font-size:44px;font-weight:800;margin-bottom:14px">{{ t.portfolioTitle }}</h1><p style="color:#B5A6C7;font-size:17px;max-width:560px;margin:0 auto">{{ t.portfolioSub }}</p></div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:34px">
+      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6"><span class="pill {{ c.cls }}" onClick="{{ c.select }}" style="padding:9px 20px;border-radius:30px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);font-size:14px;color:#C9BCD9">{{ c.label }}</span></sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px" data-grid3>
+      <sc-for list="{{ filtered }}" as="p" hint-placeholder-count="6">
+        <div class="card" onClick="{{ p.open }}" style="border:1px solid rgba(255,255,255,.08);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.025);cursor:pointer">
+          <div style="height:190px;background:{{ p.cover }};position:relative;display:flex;align-items:center;justify-content:center"><div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 12px,rgba(0,0,0,.1) 12px 24px)"></div><img src="assets/ngp-mark-white.png" style="height:58px;width:auto;opacity:.4;position:relative"/><span style="position:absolute;bottom:14px;{{ posEnd }}:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#301D3D;background:rgba(255,255,255,.85);padding:3px 10px;border-radius:20px">{{ p.status }}</span></div>
+          <div style="padding:22px"><div style="font-size:12.5px;color:#9678BE;margin-bottom:6px">{{ p.catLabel }} · {{ p.year }}</div><h3 style="font-size:19px;font-weight:600;margin-bottom:8px">{{ p.name }}</h3><p style="color:#B5A6C7;font-size:13.5px;line-height:1.6">{{ p.short }}</p></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ PROJECT DETAIL ============ -->
+  <sc-if value="{{ vProject }}" hint-placeholder-val="{{ true }}">
+  <div class="view" style="max-width:1040px;margin:0 auto;padding:40px 26px 90px">
+    <span class="nlink" onClick="{{ goPortfolio }}" style="display:inline-flex;align-items:center;gap:7px;color:#9678BE;font-size:14px;margin-bottom:24px">{{ t.dBack }}</span>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:8px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9678BE">{{ proj.catLabel }}</div><span style="color:#6B5A80">·</span><span style="color:#B5A6C7;font-size:14px">{{ proj.client }}</span><span style="color:#6B5A80">·</span><span style="color:#B5A6C7;font-size:14px">{{ proj.year }}</span><span style="padding:3px 12px;border-radius:20px;background:rgba(107,78,142,.3);border:1px solid rgba(150,120,190,.4);font-size:12px;color:#D8CEE6">{{ proj.status }}</span></div>
+    <h1 style="font-size:40px;font-weight:800;margin-bottom:24px">{{ proj.name }}</h1>
+    <div style="height:340px;border-radius:20px;background:{{ proj.cover }};position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:40px;border:1px solid rgba(255,255,255,.08)"><div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 16px,rgba(0,0,0,.08) 16px 32px)"></div><img src="assets/ngp-mark-white.png" style="height:96px;width:auto;opacity:.45;position:relative"/></div>
+
+    <div style="margin-bottom:46px"><h2 style="font-size:24px;font-weight:700;margin-bottom:14px">{{ t.dAbout }}</h2><p style="color:#C9BCD9;font-size:16.5px;line-height:1.9">{{ proj.description }}</p></div>
+
+    <div style="margin-bottom:46px">
+      <h2 style="font-size:24px;font-weight:700;margin-bottom:18px">{{ t.dGallery }}</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px" data-grid3>
+        <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
+          <div class="glink" onClick="{{ g.open }}" style="aspect-ratio:4/3;border-radius:12px;background:{{ g.bg }};position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;border:1px solid rgba(255,255,255,.08)"><div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(0,0,0,.1) 10px 20px)"></div><span style="position:relative;font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,.7)">{{ g.label }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="margin-bottom:46px">
+      <h2 style="font-size:24px;font-weight:700;margin-bottom:18px">{{ t.dVideo }}</h2>
+      <div style="aspect-ratio:16/9;border-radius:16px;background:radial-gradient(circle at 50% 45%,#2A1A3C,#150B20);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 18px,rgba(255,255,255,.02) 18px 36px)"></div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px">
+          <div class="glink" style="width:78px;height:78px;border-radius:50%;background:#6B4E8E;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px -8px rgba(107,78,142,.7)"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#B5A6C7">{{ t.dVideoNote }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:46px">
+      <h2 style="font-size:24px;font-weight:700;margin-bottom:18px">{{ t.dTeam }}</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px" data-grid2>
+        <sc-for list="{{ team }}" as="m" hint-placeholder-count="2">
+          <div style="border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.025);padding:24px">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+              <div style="width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#6B4E8E,#9678BE);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;color:#fff">{{ m.initials }}</div>
+              <div><div style="font-weight:600;font-size:17px">{{ m.name }}</div><div style="color:#9678BE;font-size:13.5px">{{ m.role }}</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ m.tasks }}" as="tk" hint-placeholder-count="2"><div style="display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#C9BCD9"><span style="width:5px;height:5px;border-radius:50%;background:#9678BE;margin-top:8px;flex:none"></span>{{ tk }}</div></sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="font-size:24px;font-weight:700;margin-bottom:18px">{{ t.dLinks }}</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <sc-for list="{{ projSocials }}" as="s" hint-placeholder-count="2">
+          <a class="glink" href="{{ s.url }}" target="_blank" style="display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);font-size:14px;color:#D8CEE6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9678BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>{{ s.label }}</a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ ABOUT ============ -->
+  <sc-if value="{{ vAbout }}" hint-placeholder-val="{{ true }}">
+  <div class="view" style="max-width:1040px;margin:0 auto;padding:70px 26px 90px">
+    <div style="text-align:center;margin-bottom:50px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9678BE;margin-bottom:10px">// {{ t.navAbout }}</div><h1 style="font-size:44px;font-weight:800;margin-bottom:18px">{{ t.aboutTitle }}</h1><p style="color:#C9BCD9;font-size:17px;line-height:1.9;max-width:720px;margin:0 auto">{{ t.aboutStory }}</p></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px" data-grid2>
+      <div style="border:1px solid rgba(150,120,190,.3);border-radius:18px;background:linear-gradient(135deg,rgba(107,78,142,.2),rgba(48,29,61,.3));padding:32px"><h3 style="font-size:20px;font-weight:700;margin-bottom:10px;color:#C5B2E0">{{ t.visionT }}</h3><p style="color:#C9BCD9;font-size:15.5px;line-height:1.8">{{ t.vision }}</p></div>
+      <div style="border:1px solid rgba(150,120,190,.3);border-radius:18px;background:linear-gradient(135deg,rgba(107,78,142,.2),rgba(48,29,61,.3));padding:32px"><h3 style="font-size:20px;font-weight:700;margin-bottom:10px;color:#C5B2E0">{{ t.missionT }}</h3><p style="color:#C9BCD9;font-size:15.5px;line-height:1.8">{{ t.mission }}</p></div>
+    </div>
+    <div style="margin:46px 0 20px"><h2 style="font-size:28px;font-weight:700;text-align:center;margin-bottom:28px">{{ t.valuesT }}</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px" data-grid4>
+        <sc-for list="{{ values }}" as="v" hint-placeholder-count="4">
+          <div style="text-align:center;padding:28px 18px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.025)"><div class="svc-ic" style="width:46px;height:46px;border-radius:12px;margin:0 auto 14px;background:linear-gradient(135deg,#6B4E8E,#9678BE);display:flex;align-items:center;justify-content:center;color:#fff" dangerouslySetInnerHTML="{{ v.icon }}"></div><div style="font-weight:600;font-size:16px">{{ v.t }}</div></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="margin-top:46px"><h2 style="font-size:28px;font-weight:700;text-align:center;margin-bottom:28px">{{ t.whyT }}</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" data-grid2>
+        <sc-for list="{{ whyus }}" as="w" hint-placeholder-count="4">
+          <div style="display:flex;gap:14px;align-items:flex-start;padding:22px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.02)"><div style="width:34px;height:34px;flex:none;border-radius:10px;background:linear-gradient(135deg,#6B4E8E,#9678BE);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div style="font-weight:600;font-size:16px;margin-bottom:4px">{{ w.t }}</div><div style="color:#B5A6C7;font-size:14px;line-height:1.6">{{ w.d }}</div></div></div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ CONTACT ============ -->
+  <sc-if value="{{ vContact }}" hint-placeholder-val="{{ true }}">
+  <div class="view" style="max-width:1100px;margin:0 auto;padding:70px 26px 90px">
+    <div style="text-align:center;margin-bottom:50px"><div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9678BE;margin-bottom:10px">// {{ t.navContact }}</div><h1 style="font-size:44px;font-weight:800;margin-bottom:14px">{{ t.contactTitle }}</h1><p style="color:#B5A6C7;font-size:17px;max-width:540px;margin:0 auto">{{ t.contactSub }}</p></div>
+    <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:24px" data-grid2>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:13px;padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.025)"><div style="width:42px;height:42px;border-radius:11px;background:rgba(107,78,142,.3);display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9678BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></div><div><div style="font-size:12px;color:#897A9E">{{ t.cEmail }}</div><div style="font-size:14.5px" dir="ltr">info@ngptechworld.com</div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.025)"><div style="width:42px;height:42px;border-radius:11px;background:rgba(107,78,142,.3);display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9678BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><div style="font-size:12px;color:#897A9E">{{ t.cPhone }}</div><div style="font-size:14.5px" dir="ltr">+963 11 234 5678</div></div></div>
+        <div style="padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.025)"><div style="font-size:12px;color:#897A9E;margin-bottom:12px">{{ t.cFollow }}</div><div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ companySocials }}" as="s" hint-placeholder-count="5"><a class="glink" href="{{ s.url }}" target="_blank" style="padding:8px 16px;border-radius:30px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);font-size:13px;color:#D8CEE6">{{ s.label }}</a></sc-for>
+        </div></div>
+      </div>
+      <form onSubmit="{{ onSubmit }}" style="border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025);padding:30px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <input required placeholder="{{ t.fName }}" style="padding:14px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(26,15,38,.6);color:#fff;font-size:14.5px;outline:none"/>
+          <input required placeholder="{{ t.fPhone }}" dir="ltr" style="padding:14px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(26,15,38,.6);color:#fff;font-size:14.5px;outline:none;text-align:start"/>
+        </div>
+        <input required type="email" placeholder="{{ t.fEmail }}" dir="ltr" style="padding:14px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(26,15,38,.6);color:#fff;font-size:14.5px;outline:none;text-align:start"/>
+        <textarea required placeholder="{{ t.fMsg }}" rows="5" style="padding:14px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(26,15,38,.6);color:#fff;font-size:14.5px;outline:none;resize:vertical"></textarea>
+        <button class="btn btn-p" type="submit" style="padding:15px;border-radius:11px;border:none;color:#fff;background:#6B4E8E;font-weight:600;font-size:15px">{{ submitLabel }}</button>
+      </form>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="border-top:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.22);margin-top:20px">
+    <div style="max-width:1200px;margin:0 auto;padding:46px 26px 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px" data-grid3>
+      <div><img src="assets/ngp-logo-white.png" alt="NGP TechWorld" style="height:38px;width:auto;margin-bottom:14px"/><p style="color:#897A9E;font-size:14px;line-height:1.7;max-width:280px">{{ t.footTagline }}</p></div>
+      <div><div style="font-weight:600;font-size:15px;margin-bottom:14px">{{ t.footQuick }}</div><div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#B5A6C7"><span class="nlink" onClick="{{ goHome }}">{{ t.navHome }}</span><span class="nlink" onClick="{{ goServices }}">{{ t.navServices }}</span><span class="nlink" onClick="{{ goPortfolio }}">{{ t.navPortfolio }}</span><span class="nlink" onClick="{{ goAbout }}">{{ t.navAbout }}</span></div></div>
+      <div><div style="font-weight:600;font-size:15px;margin-bottom:14px">{{ t.navContact }}</div><div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#B5A6C7"><span dir="ltr">info@ngptechworld.com</span><span dir="ltr">+963 11 234 5678</span></div></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.06);padding:20px 26px;text-align:center;color:#6B5A80;font-size:13px">{{ t.footRights }}</div>
+  </footer>
+
+  </div>
+
+  <sc-if value="{{ vLightbox }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:100;background:rgba(10,6,16,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:40px;cursor:zoom-out">
+    <div style="width:min(900px,90vw);aspect-ratio:4/3;border-radius:16px;background:{{ lbBg }};position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(255,255,255,.12)"><div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 16px,rgba(0,0,0,.1) 16px 32px)"></div><span style="position:relative;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.8)">{{ lbLabel }}</span></div>
+    <div style="position:absolute;top:24px;{{ posStart }}:24px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px">✕</div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props){ super(props); this.rootRef = React.createRef(); this.state = { view:'home', pid:'p1', cat:'all', lb:null, sent:false, lang:'ar' }; }
+  componentDidMount(){ this.applyLang(); }
+  componentDidUpdate(pp, ps){ if(ps.view!==this.state.view || ps.pid!==this.state.pid){ try{window.scrollTo(0,0);}catch(e){} } if(ps.lang!==this.state.lang) this.applyLang(); }
+  applyLang(){ const el=this.rootRef.current; if(!el) return; const ar=this.state.lang==='ar'; el.dir=ar?'rtl':'ltr'; el.style.fontFamily=ar?"'Cairo',sans-serif":"'Poppins','Cairo',sans-serif"; }
+
+  go(v){ this.setState({view:v, lb:null}); }
+  goHome=()=>this.go('home'); goServices=()=>this.go('services'); goPortfolio=()=>this.go('portfolio'); goAbout=()=>this.go('about'); goContact=()=>this.go('contact');
+  open(id){ this.setState({view:'project', pid:id, lb:null}); }
+  toggleLang=()=>this.setState(s=>({lang:s.lang==='ar'?'en':'ar'}));
+  onSubmit=(e)=>{ e.preventDefault(); this.setState({sent:true}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({sent:false}),2600); };
+  closeLightbox=()=>this.setState({lb:null});
+
+  ic(p){ return {__html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}; }
+  icons(){ return {
+    web:'<polyline points="8 7 4 12 8 17"/><polyline points="16 7 20 12 16 17"/><line x1="13" y1="5" x2="11" y2="19"/>',
+    mobile:'<rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="18" x2="13" y2="18"/>',
+    design:'<path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2 9.5 9.5"/><circle cx="11" cy="11" r="2"/>',
+    erp:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+    cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.6-1.5A4 4 0 0 0 6.5 19z"/>',
+    ai:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    support:'<path d="M14.7 6.3a4 4 0 0 0-5.6 5.6l-6.4 6.4a2 2 0 1 0 2.8 2.8l6.4-6.4a4 4 0 0 0 5.6-5.6l-2.6 2.6-2.1-2.1z"/>',
+    quality:'<path d="M12 2 15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+    innovation:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/>',
+    commit:'<path d="M20 6 9 17l-5-5"/>',
+    transparency:'<circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>',
+  }; }
+  cover(k){ const m={web:'linear-gradient(135deg,#6B4E8E,#301D3D)',mobile:'linear-gradient(135deg,#8160A8,#3A2649)',design:'linear-gradient(135deg,#5A3E78,#241636)',ai:'linear-gradient(135deg,#7657A0,#2A1A3C)',erp:'linear-gradient(135deg,#4E3A6B,#301D3D)'}; return m[k]||m.web; }
+  galleryBg(){ return ['linear-gradient(135deg,#6B4E8E,#3A2649)','linear-gradient(135deg,#5A3E78,#241636)','linear-gradient(135deg,#8160A8,#2A1A3C)','linear-gradient(135deg,#4E3A6B,#301D3D)']; }
+
+  content(){
+    const I=this.icons();
+    return {
+      ar:{
+        dir:'rtl',
+        navHome:'الرئيسية', navServices:'الخدمات', navPortfolio:'معرض الأعمال', navAbout:'من نحن', navContact:'تواصل معنا', navCta:'اطلب خدمة', langBtn:'EN',
+        heroBadge:'شركة برمجيات وحلول تقنية', heroT1:'نبني', heroAccent:'مستقبلك الرقمي',
+        heroSub:'في NGP TechWorld نحوّل أفكارك إلى منتجات برمجية متكاملة — مواقع، تطبيقات، وأنظمة ذكية تنقل أعمالك لمستوى آخر.',
+        heroCta1:'تواصل معنا', heroCta2:'شاهد أعمالنا',
+        intro:'نحن فريق من المهندسين والمصممين الشغوفين ببناء حلول برمجية تصنع فرقاً حقيقياً. نجمع بين الهندسة الدقيقة والتصميم الجميل لنقدّم تجارب رقمية يحبّها المستخدمون.',
+        stats:[{n:'240+',l:'مشروع منجز'},{n:'90+',l:'عميل سعيد'},{n:'8+',l:'سنوات خبرة'},{n:'12',l:'دولة'}],
+        servicesKick:'خدماتنا', servicesTitle:'حلول تقنية متكاملة', servicesSub:'حلول برمجية تغطّي دورة حياة منتجك الرقمي بالكامل.', servicesAll:'عرض كل الخدمات ←',
+        featuredKick:'أعمالنا', featuredTitle:'مشاريع مختارة',
+        ctaTitle:'جاهز لتبدأ مشروعك؟', ctaSub:'دعنا نحوّل فكرتك إلى واقع رقمي متكامل.', ctaBtn:'ابدأ الآن',
+        portfolioTitle:'معرض الأعمال', portfolioSub:'مشاريع أنجزناها لعملاء في قطاعات متنوعة.',
+        cats:[{v:'all',l:'الكل'},{v:'web',l:'ويب'},{v:'mobile',l:'موبايل'},{v:'ai',l:'ذكاء اصطناعي'},{v:'design',l:'تصميم'},{v:'erp',l:'أنظمة'}],
+        catLabels:{web:'تطوير ويب',mobile:'تطبيق موبايل',design:'تصميم',ai:'ذكاء اصطناعي',erp:'نظام إداري'},
+        services:[
+          {key:'web',title:'تطوير تطبيقات الويب',description:'مواقع وتطبيقات ويب سريعة وآمنة بأحدث التقنيات.',features:['أداء وسرعة عالية','تصميم متجاوب','لوحات تحكم']},
+          {key:'mobile',title:'تطبيقات الموبايل',description:'تطبيقات iOS و Android أصلية وهجينة بتجربة سلسة.',features:['iOS و Android','تجربة سلسة','إشعارات فورية']},
+          {key:'design',title:'تصميم UI/UX',description:'تصاميم واجهات عصرية تركّز على المستخدم وتزيد التحويلات.',features:['أبحاث المستخدم','نماذج تفاعلية','أنظمة تصميم']},
+          {key:'erp',title:'أنظمة ERP / CRM',description:'أنظمة إدارة موارد وعلاقات عملاء تؤتمت عملياتك.',features:['أتمتة العمليات','تقارير ذكية','تكامل الأقسام']},
+          {key:'cloud',title:'الحلول السحابية',description:'بنية تحتية سحابية مرنة مع أتمتة النشر والمراقبة.',features:['استضافة مرنة','أمان عالٍ','نسخ احتياطي']},
+          {key:'ai',title:'الذكاء الاصطناعي والأتمتة',description:'حلول ذكاء اصطناعي ونماذج تنبؤية ومساعدات محادثة.',features:['نماذج تنبؤية','مساعدات محادثة','أتمتة المهام']},
+          {key:'support',title:'الدعم الفني والصيانة',description:'دعم متواصل وصيانة دورية تضمن استمرارية أنظمتك.',features:['دعم 24/7','تحديثات دورية','مراقبة مستمرة']},
+        ],
+        projects:[
+          {id:'p1',category:'web',client:'أكاديمية المعرفة',year:2024,status:'مكتمل',name:'منصة تعليم إلكتروني',short:'منصة متكاملة للدورات والاختبارات أونلاين.',description:'منصة تعليمية متكاملة تتيح إنشاء الدورات وإدارة الطلاب والاختبارات والشهادات، مع لوحة تحكم للمدرّبين ونظام دفع إلكتروني. واجهنا تحدّيات في توسّع البث المباشر وحلّيناها ببنية سحابية مرنة.',team:[{name:'كريم سالم',role:'قائد الهندسة',tasks:['بناء الواجهة الخلفية والـ API','تكامل بوابة الدفع']},{name:'لين حداد',role:'مصممة UI/UX',tasks:['تصميم تجربة المستخدم','نظام التصميم']}],social:{website:'#',github:'#'}},
+          {id:'p2',category:'mobile',client:'سريع للتوصيل',year:2023,status:'مكتمل',name:'تطبيق توصيل طلبات',short:'تطبيق توصيل مع تتبّع لحظي للطلبات.',description:'تطبيق موبايل لطلب وتوصيل الطعام مع تتبّع لحظي للسائق، إشعارات فورية، ودفع إلكتروني. صُمّم لتجربة سريعة وسلسة على iOS و Android.',team:[{name:'ياسر فهد',role:'مطوّر موبايل',tasks:['تطوير تطبيق Flutter','تكامل الخرائط والتتبّع']},{name:'نور الغانم',role:'مديرة المنتج',tasks:['تحديد المتطلبات','اختبار التجربة']}],social:{website:'#',instagram:'#'}},
+          {id:'p3',category:'erp',client:'مجموعة الإمداد',year:2024,status:'مكتمل',name:'نظام إدارة مستودعات',short:'نظام ERP لإدارة المخزون والشحن.',description:'نظام إداري متكامل لإدارة المستودعات والمخزون والشحنات مع تقارير لحظية وربط بالباركود. وفّر على العميل ساعات عمل يومية عبر الأتمتة.',team:[{name:'كريم سالم',role:'مهندس أنظمة',tasks:['تصميم قاعدة البيانات','وحدات المخزون والتقارير']},{name:'سامر درويش',role:'محلل أعمال',tasks:['تحليل العمليات','اختبار القبول']}],social:{website:'#'}},
+          {id:'p4',category:'ai',client:'بنك المستقبل',year:2025,status:'جاري',name:'مساعد دردشة ذكي',short:'روبوت محادثة ذكي لخدمة العملاء.',description:'مساعد محادثة مبني على نماذج لغوية يجيب عن استفسارات العملاء ويؤتمت المهام المتكررة، مدمج مع أنظمة البنك الداخلية. المشروع في مرحلة التطوير النشط.',team:[{name:'ياسر فهد',role:'خبير ذكاء اصطناعي',tasks:['تدريب النماذج','هندسة الأوامر']},{name:'لين حداد',role:'مصممة محادثة',tasks:['تصميم تدفّق المحادثة']}],social:{website:'#',github:'#'}},
+          {id:'p5',category:'web',client:'دار الأناقة',year:2023,status:'مكتمل',name:'متجر أزياء إلكتروني',short:'متجر إلكتروني متكامل مع بوابات دفع.',description:'متجر إلكتروني للأزياء مع إدارة منتجات ومخزون وبوابات دفع وتحليلات مبيعات. تصميم أنيق متجاوب يركّز على تجربة الشراء.',team:[{name:'لين حداد',role:'مصممة',tasks:['الهوية والواجهات']},{name:'كريم سالم',role:'مطوّر',tasks:['تطوير المتجر','تكامل الدفع']}],social:{website:'#',instagram:'#',facebook:'#'}},
+          {id:'p6',category:'design',client:'فينتك بلس',year:2024,status:'مكتمل',name:'هوية ولوحة تحكم مالية',short:'هوية بصرية ولوحة تحكم لتطبيق مالي.',description:'تصميم الهوية البصرية الكاملة ولوحة تحكم تفاعلية لتطبيق تقني مالي، مع نظام تصميم قابل للتوسّع ومخططات بيانات واضحة.',team:[{name:'لين حداد',role:'قائدة التصميم',tasks:['الهوية البصرية','نظام التصميم']},{name:'نور الغانم',role:'مديرة المشروع',tasks:['إدارة المشروع','مراجعة الجودة']}],social:{website:'#',behance:'#'}},
+        ],
+        dBack:'→ العودة لمعرض الأعمال', dAbout:'عن المشروع', dGallery:'معرض الصور', dVideo:'الفيديو التعريفي', dVideoNote:'مشغّل الفيديو — يُربط برابط YouTube/Vimeo', dTeam:'فريق التنفيذ ومهامهم', dLinks:'روابط المشروع', imgLabel:'صورة',
+        aboutTitle:'قصتنا', aboutStory:'تأسست NGP TechWorld بشغف لبناء حلول برمجية تصنع فرقاً. منذ انطلاقتنا ونحن نرافق الشركات والرواد في رحلتهم الرقمية، من الفكرة الأولى حتى الإطلاق والتوسّع، مقدّمين منتجات تجمع بين الهندسة الدقيقة والتصميم الجميل.',
+        visionT:'رؤيتنا', vision:'أن نكون الشريك التقني الأول الذي تثق به الشركات لبناء مستقبلها الرقمي في المنطقة.',
+        missionT:'رسالتنا', mission:'تقديم حلول برمجية مبتكرة وعالية الجودة تساعد عملاءنا على النمو والتميّز في عالم رقمي سريع التغيّر.',
+        valuesT:'قيمنا', values:[{key:'quality',t:'الجودة'},{key:'innovation',t:'الابتكار'},{key:'commit',t:'الالتزام'},{key:'transparency',t:'الشفافية'}],
+        whyT:'لماذا تختارنا؟', whyus:[{t:'فريق خبير',d:'مهندسون ومصممون بخبرة في قطاعات متنوعة.'},{t:'تسليم في الوقت',d:'منهجية رشيقة ومواعيد ملتزمة.'},{t:'دعم متواصل',d:'مرافقة ودعم بعد الإطلاق.'},{t:'حلول مخصّصة',d:'نبني ما يناسب أهداف أعمالك تحديداً.'}],
+        contactTitle:'لنبدأ الحديث', contactSub:'أخبرنا عن مشروعك وسنعود إليك خلال 24 ساعة.', cEmail:'البريد', cPhone:'الهاتف', cFollow:'تابعنا',
+        fName:'الاسم', fPhone:'رقم الهاتف', fEmail:'البريد الإلكتروني', fMsg:'رسالتك...', submit:'إرسال الرسالة', sent:'تم الإرسال ✓',
+        footTagline:'شركة برمجيات وحلول تقنية — نبني مستقبلك الرقمي.', footQuick:'روابط سريعة', footRights:'© 2026 NGP TechWorld. جميع الحقوق محفوظة.',
+        socialMeta:{website:'الموقع',github:'GitHub',behance:'Behance',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',x:'X',whatsapp:'WhatsApp'},
+        companySocials:[{label:'Facebook',url:'#'},{label:'Instagram',url:'#'},{label:'LinkedIn',url:'#'},{label:'X',url:'#'},{label:'WhatsApp',url:'#'}],
+      },
+      en:{
+        dir:'ltr',
+        navHome:'Home', navServices:'Services', navPortfolio:'Portfolio', navAbout:'About', navContact:'Contact', navCta:'Request a service', langBtn:'ع',
+        heroBadge:'Software & Tech Solutions Studio', heroT1:'We build your', heroAccent:'digital future',
+        heroSub:'At NGP TechWorld we turn your ideas into complete software products — websites, apps and intelligent systems that take your business to the next level.',
+        heroCta1:'Contact us', heroCta2:'See our work',
+        intro:'We are a team of engineers and designers passionate about building software that makes a real difference. We blend precise engineering with beautiful design to deliver digital experiences users love.',
+        stats:[{n:'240+',l:'Projects delivered'},{n:'90+',l:'Happy clients'},{n:'8+',l:'Years experience'},{n:'12',l:'Countries'}],
+        servicesKick:'What we do', servicesTitle:'End-to-end tech solutions', servicesSub:"Software solutions covering your product's entire lifecycle.", servicesAll:'View all services →',
+        featuredKick:'Our work', featuredTitle:'Selected projects',
+        ctaTitle:'Ready to start your project?', ctaSub:"Let's turn your idea into a complete digital reality.", ctaBtn:'Get started',
+        portfolioTitle:'Our Work', portfolioSub:'Projects delivered for clients across diverse industries.',
+        cats:[{v:'all',l:'All'},{v:'web',l:'Web'},{v:'mobile',l:'Mobile'},{v:'ai',l:'AI'},{v:'design',l:'Design'},{v:'erp',l:'Systems'}],
+        catLabels:{web:'Web Development',mobile:'Mobile App',design:'Design',ai:'AI',erp:'ERP System'},
+        services:[
+          {key:'web',title:'Web Development',description:'Fast, secure web apps and sites built with modern tech.',features:['High performance','Responsive design','Dashboards']},
+          {key:'mobile',title:'Mobile Apps',description:'Native and hybrid iOS & Android apps with a seamless UX.',features:['iOS & Android','Seamless UX','Push notifications']},
+          {key:'design',title:'UI/UX Design',description:'Modern, user-centered interfaces that boost conversions.',features:['User research','Interactive prototypes','Design systems']},
+          {key:'erp',title:'ERP / CRM Systems',description:'Resource & customer management systems that automate operations.',features:['Process automation','Smart reports','Department integration']},
+          {key:'cloud',title:'Cloud Solutions',description:'Flexible cloud infrastructure with automated deployment & monitoring.',features:['Flexible hosting','High security','Backups']},
+          {key:'ai',title:'AI & Automation',description:'AI solutions, predictive models and conversational assistants.',features:['Predictive models','Chat assistants','Task automation']},
+          {key:'support',title:'Support & Maintenance',description:'Ongoing support and regular maintenance keep your systems running.',features:['24/7 support','Regular updates','Continuous monitoring']},
+        ],
+        projects:[
+          {id:'p1',category:'web',client:'Knowledge Academy',year:2024,status:'Completed',name:'E-Learning Platform',short:'A full platform for online courses & exams.',description:'A complete learning platform for creating courses, managing students, exams and certificates, with an instructor dashboard and online payments. We solved live-streaming scaling challenges with a flexible cloud architecture.',team:[{name:'Karim Salem',role:'Head of Engineering',tasks:['Built the backend & API','Payment gateway integration']},{name:'Leen Haddad',role:'UI/UX Designer',tasks:['User experience design','Design system']}],social:{website:'#',github:'#'}},
+          {id:'p2',category:'mobile',client:'Saree Delivery',year:2023,status:'Completed',name:'Food Delivery App',short:'A delivery app with real-time order tracking.',description:'A mobile app for ordering and delivering food with real-time driver tracking, push notifications and online payment. Designed for a fast, smooth experience on iOS & Android.',team:[{name:'Yaser Fahad',role:'Mobile Developer',tasks:['Built the Flutter app','Maps & tracking integration']},{name:'Noor Al-Ghanem',role:'Product Manager',tasks:['Defined requirements','UX testing']}],social:{website:'#',instagram:'#'}},
+          {id:'p3',category:'erp',client:'Supply Group',year:2024,status:'Completed',name:'Warehouse Management System',short:'An ERP for inventory & shipping.',description:'A complete system for managing warehouses, inventory and shipments with real-time reports and barcode integration. Saved the client hours of daily work through automation.',team:[{name:'Karim Salem',role:'Systems Engineer',tasks:['Database design','Inventory & reporting modules']},{name:'Samer Darwish',role:'Business Analyst',tasks:['Process analysis','Acceptance testing']}],social:{website:'#'}},
+          {id:'p4',category:'ai',client:'Future Bank',year:2025,status:'In progress',name:'Smart Chat Assistant',short:'An intelligent chatbot for customer service.',description:'A conversational assistant built on language models that answers customer queries and automates repetitive tasks, integrated with the bank\'s internal systems. The project is in active development.',team:[{name:'Yaser Fahad',role:'AI Specialist',tasks:['Model training','Prompt engineering']},{name:'Leen Haddad',role:'Conversation Designer',tasks:['Conversation flow design']}],social:{website:'#',github:'#'}},
+          {id:'p5',category:'web',client:'Elegance House',year:2023,status:'Completed',name:'Fashion E-Commerce Store',short:'A complete online store with payment gateways.',description:'A fashion e-commerce store with product & inventory management, payment gateways and sales analytics. An elegant, responsive design focused on the shopping experience.',team:[{name:'Leen Haddad',role:'Designer',tasks:['Brand & interfaces']},{name:'Karim Salem',role:'Developer',tasks:['Store development','Payment integration']}],social:{website:'#',instagram:'#',facebook:'#'}},
+          {id:'p6',category:'design',client:'Fintech Plus',year:2024,status:'Completed',name:'Fintech Brand & Dashboard',short:'Brand identity & dashboard for a fintech app.',description:'A complete brand identity and an interactive dashboard for a fintech application, with a scalable design system and clear data charts.',team:[{name:'Leen Haddad',role:'Design Lead',tasks:['Brand identity','Design system']},{name:'Noor Al-Ghanem',role:'Project Manager',tasks:['Project management','QA review']}],social:{website:'#',behance:'#'}},
+        ],
+        dBack:'← Back to portfolio', dAbout:'About the project', dGallery:'Gallery', dVideo:'Project video', dVideoNote:'Video player — connect a YouTube/Vimeo link', dTeam:'Team & their tasks', dLinks:'Project links', imgLabel:'Image',
+        aboutTitle:'Our Story', aboutStory:'NGP TechWorld was founded with a passion for building software that makes a difference. Since day one we have accompanied companies and founders on their digital journey — from the first idea to launch and scale — delivering products that blend precise engineering with beautiful design.',
+        visionT:'Our Vision', vision:'To be the first technology partner companies trust to build their digital future in the region.',
+        missionT:'Our Mission', mission:'To deliver innovative, high-quality software solutions that help our clients grow and excel in a fast-changing digital world.',
+        valuesT:'Our Values', values:[{key:'quality',t:'Quality'},{key:'innovation',t:'Innovation'},{key:'commit',t:'Commitment'},{key:'transparency',t:'Transparency'}],
+        whyT:'Why choose us?', whyus:[{t:'Expert team',d:'Engineers and designers experienced across industries.'},{t:'On-time delivery',d:'Agile process, committed deadlines.'},{t:'Ongoing support',d:'Support and growth after launch.'},{t:'Custom solutions',d:'We build exactly what fits your business goals.'}],
+        contactTitle:"Let's talk", contactSub:"Tell us about your project and we'll get back within 24 hours.", cEmail:'Email', cPhone:'Phone', cFollow:'Follow us',
+        fName:'Name', fPhone:'Phone number', fEmail:'Email', fMsg:'Your message...', submit:'Send message', sent:'Sent ✓',
+        footTagline:'Software & tech solutions studio — building your digital future.', footQuick:'Quick links', footRights:'© 2026 NGP TechWorld. All rights reserved.',
+        socialMeta:{website:'Website',github:'GitHub',behance:'Behance',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',x:'X',whatsapp:'WhatsApp'},
+        companySocials:[{label:'Facebook',url:'#'},{label:'Instagram',url:'#'},{label:'LinkedIn',url:'#'},{label:'X',url:'#'},{label:'WhatsApp',url:'#'}],
+      }
+    };
+  }
+
+  renderVals(){
+    const I=this.icons();
+    const lang=this.state.lang;
+    const t=this.content()[lang];
+    const ar=lang==='ar';
+    const decorate=(p)=>Object.assign({},p,{ catLabel:t.catLabels[p.category], cover:this.cover(p.category), open:()=>this.open(p.id),
+      socialList:Object.keys(p.social||{}).map(k=>({label:t.socialMeta[k]||k, url:p.social[k]})) });
+    const projs=t.projects.map(decorate);
+    const categories=t.cats.map(c=>({label:c.l, value:c.v, cls:(this.state.cat===c.v?'pill-on':''), select:()=>this.setState({cat:c.v})}));
+    const filtered=this.state.cat==='all'?projs:projs.filter(p=>p.category===this.state.cat);
+    const cur=projs.find(p=>p.id===this.state.pid)||projs[0];
+    const galBgs=this.galleryBg();
+    const gallery=[0,1,2,3].map(i=>({label:t.imgLabel+' '+(i+1), bg:galBgs[i%galBgs.length], open:()=>this.setState({lb:i})}));
+    const team=(cur.team||[]).map(m=>Object.assign({},m,{initials:(m.name||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('')}));
+    const services=t.services.map(s=>Object.assign({},s,{icon:this.ic(I[s.key])}));
+    const values=t.values.map(v=>Object.assign({},v,{icon:this.ic(I[v.key])}));
+
+    return {
+      rootRef:this.rootRef, t,
+      posStart: ar?'right':'left', posEnd: ar?'left':'right',
+      vHome:this.state.view==='home', vServices:this.state.view==='services', vPortfolio:this.state.view==='portfolio', vProject:this.state.view==='project', vAbout:this.state.view==='about', vContact:this.state.view==='contact',
+      goHome:this.goHome, goServices:this.goServices, goPortfolio:this.goPortfolio, goAbout:this.goAbout, goContact:this.goContact, toggleLang:this.toggleLang,
+      onSubmit:this.onSubmit, submitLabel:this.state.sent?t.sent:t.submit,
+      stats:t.stats, services, servicesTop:services.slice(0,3), featured:projs.slice(0,3), filtered, categories,
+      proj:cur, gallery, team, projSocials:cur.socialList,
+      values, whyus:t.whyus, companySocials:t.companySocials,
+      vLightbox:this.state.lb!=null, lbLabel:this.state.lb!=null?gallery[this.state.lb].label:'', lbBg:this.state.lb!=null?gallery[this.state.lb].bg:'#301D3D', closeLightbox:this.closeLightbox,
+    };
+  }
+}
+</script>
+</body>
+</html>
